@@ -1,0 +1,6 @@
+{
+  "name": "Pantiê Lingerie",
+  "description": "E-commerce de lingerie de luxo e bem-estar íntimo — O look começa pela lingerie.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

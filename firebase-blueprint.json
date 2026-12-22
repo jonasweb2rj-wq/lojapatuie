@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Produto do catálogo de luxo Pantiê Lingerie.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "price": { "type": "number" },
+        "promoPrice": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Meias",
+            "Sexy Shop",
+            "Kits",
+            "Sutiã avulso",
+            "Cuecas",
+            "Pijamas",
+            "Calcinhas",
+            "Avulsos",
+            "Conjunto com bojo",
+            "Conjuntos sem bojo"
+          ]
+        },
+        "description": { "type": "string", "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["Disponível", "Esgotado"] },
+        "images": { "type": "array", "description": "Até 10 URLs de fotos do produto." },
+        "videos": { "type": "array", "description": "Até 5 URLs de vídeos do produto." },
+        "variations": { "type": "array", "description": "Grupos de variação (cor, tamanho, sensação, textura)." },
+        "featured": { "type": "boolean" },
+        "stockCount": { "type": "number" },
+        "salesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "price", "category", "status", "images", "videos", "variations", "featured", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido finalizado pela loja e encaminhado via WhatsApp.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "cep": { "type": "string", "minLength": 8, "maxLength": 10 },
+        "street": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "number": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "complement": { "type": "string", "maxLength": 120 },
+        "neighborhood": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 2 },
+        "items": { "type": "array", "description": "Itens do pedido (máximo 40)." },
+        "shippingMethod": { "type": "string", "enum": ["PAC", "SEDEX", "Retirada"] },
+        "shippingCost": { "type": "number" },
+        "shippingDays": { "type": "string", "maxLength": 40 },
+        "subtotal": { "type": "number" },
+        "total": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": {
+          "type": "string",
+          "enum": ["Pendente", "Confirmado", "Em preparo", "Enviado", "Entregue", "Cancelado"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "customerName",
+        "customerPhone",
+        "cep",
+        "street",
+        "number",
+        "neighborhood",
+        "city",
+        "state",
+        "items",
+        "shippingMethod",
+        "shippingCost",
+        "subtotal",
+        "total",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Configurações institucionais, textos do Hero, Sobre Nós e redes sociais.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 80 },
+        "slogan": { "type": "string", "maxLength": 160 },
+        "announcementBar": { "type": "string", "maxLength": 180 },
+        "heroTitle": { "type": "string", "maxLength": 180 },
+        "heroSubtitle": { "type": "string", "maxLength": 400 },
+        "heroCtaText": { "type": "string", "maxLength": 60 },
+        "aboutTitle": { "type": "string", "maxLength": 160 },
+        "aboutParagraph1": { "type": "string", "maxLength": 1200 },
+        "aboutParagraph2": { "type": "string", "maxLength": 1200 },
+        "aboutQuote": { "type": "string", "maxLength": 300 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "tiktokUrl": { "type": "string", "maxLength": 300 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 240 },
+        "freeShippingThreshold": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "slogan", "heroTitle", "heroSubtitle", "whatsappNumber", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Mensagem enviada pelo formulário de contato da boutique.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "message", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catálogo completo da loja (leitura pública, escrita exclusiva do administrador)."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Pedidos recebidos com PII isolada (criação validada no checkout, leitura e gestão apenas pelo administrador)."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Textos do Hero, Sobre Nós, frete grátis e redes sociais (leitura pública, edição exclusiva do administrador)."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Mensagens do formulário de contato (criação validada, leitura e exclusão apenas pelo administrador)."
+    },
+    "/admins/{adminUid}": {
+      "schema": "Admin",
+      "description": "Registro de administradores autorizados."
+    }
+  }
+}
